@@ -7,13 +7,17 @@
 Entry for the [make.fun competition](https://make.fun/competitions/u-bryanphan-loaf-achieved-a-flour-dusted-robot-s-fd7d35c7)
 "Loaf Achieved: A Flour-Dusted Robot's First Sourdough".
 
-The scene was drawn procedurally with PIL at 2x supersampling and
-downscaled to a 1024x1024 PNG, embedded as base64 in `main.py` so the
-entrypoint itself is stdlib-only (no PIL needed at grade time): a tiny
-earnest kitchen robot, apron and face
-dusted in flour (handprints included), one glowing eye squinting with pride,
-both arms hoisting a hilariously lopsided sourdough whose right side sags
-and droops off the board, in a warm morning bakery kitchen.
+`main.py` is a pure-stdlib procedural renderer: a small scanline
+rasterizer (ellipses, polygons, soft radial stamps for flour clumps and
+glows, smooth value-noise for plaster and crust) paints the scene into
+an RGB buffer, a final pass adds painterly grain, vignette and warm
+light falloff, and a hand-rolled zlib/struct PNG encoder writes the
+1024x1024 image. No PIL, no numpy, no embedded assets -- the grading
+sandbox only needs Python itself. The picture: a tiny earnest kitchen
+robot, apron and face dusted in clumpy flour (handprints included),
+one glowing eye squinting with pride, both arms hoisting a hilariously
+lopsided sourdough -- risen dome on the left, collapsed right side
+drooping off the board -- in a warm morning bakery kitchen.
 
 Run it with:
 
